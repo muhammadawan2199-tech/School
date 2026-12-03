@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\SystemUpdateController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Install\InstallController;
@@ -29,5 +30,12 @@ Route::middleware('auth')->group(function () {
         Route::get('/settings', [SettingController::class, 'edit'])->middleware('permission:settings.view')->name('settings.edit');
         Route::put('/settings', [SettingController::class, 'update'])->middleware('permission:settings.update')->name('settings.update');
         Route::post('/settings/test-mail', [SettingController::class, 'testMail'])->middleware('permission:settings.update')->name('settings.test-mail');
+
+        Route::middleware('permission:system.update')->prefix('system-update')->name('system-update.')->group(function () {
+            Route::get('/', [SystemUpdateController::class, 'index'])->name('index');
+            Route::put('/settings', [SystemUpdateController::class, 'settings'])->name('settings');
+            Route::post('/check', [SystemUpdateController::class, 'check'])->name('check');
+            Route::post('/apply', [SystemUpdateController::class, 'apply'])->name('apply');
+        });
     });
 });
