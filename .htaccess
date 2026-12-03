@@ -1,0 +1,14 @@
+# Hostinger / shared hosting helper.
+# Use this only when the domain document root cannot be pointed at /public.
+# It forwards every request into the public folder without exposing project files.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Block direct access to sensitive files.
+<FilesMatch "^(\.env|\.env\..*|composer\.(json|lock)|artisan)$">
+    Require all denied
+</FilesMatch>
