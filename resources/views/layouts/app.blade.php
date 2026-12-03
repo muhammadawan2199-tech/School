@@ -26,6 +26,7 @@
             <a href="{{ route('dashboard') }}" class="block px-3 py-2 rounded {{ request()->routeIs('dashboard') ? 'bg-slate-800 text-white' : 'hover:bg-slate-800' }}">Dashboard</a>
             @if(auth()->user()->hasRole('admin'))
                 <a href="{{ route('admin.settings.edit') }}" class="block px-3 py-2 rounded {{ request()->routeIs('admin.settings.*') ? 'bg-slate-800 text-white' : 'hover:bg-slate-800' }}">Settings</a>
+                <a href="{{ route('admin.system-update.index') }}" class="block px-3 py-2 rounded {{ request()->routeIs('admin.system-update.*') ? 'bg-slate-800 text-white' : 'hover:bg-slate-800' }}">System Update</a>
             @endif
         </nav>
     </aside>
